@@ -188,8 +188,9 @@ _c_MEMB(_begin)(const Self* self) {
 
 STC_INLINE _m_iter
 _c_MEMB(_last)(const Self* self) {
-    _m_value* head = self->last ? &self->last->value : NULL;
-    return c_literal(_m_iter){head, &self->last, self->last->prev};
+    _m_value* last = self->last ? &self->last->value : NULL;
+    _m_node* prev = self->last ? self->last->prev : NULL;
+    return c_literal(_m_iter){last, &self->last, prev};
 }
 
 STC_INLINE _m_iter
